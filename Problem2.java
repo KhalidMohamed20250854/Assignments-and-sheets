@@ -1,19 +1,45 @@
-import java.util.Scanner;
+class BankAccount {
+    private String accountNumber;
+    private double balance;
 
-public class Problem2 {
-    public static double calculateDistance(double x1, double y1, double x2, double y2) {
-        return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+    public BankAccount() {
+        this.accountNumber = "0000";
+        this.balance = 0.0;
     }
 
+    public BankAccount(String accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+}
+
+public class Problem2 {
     public static void main(String[] args) {
-        Scanner s = new Scanner(System.in);
-        System.out.print("Enter x1, y1, x2, y2: ");
-        double x1 = s.nextDouble();
-        double y1 = s.nextDouble();
-        double x2 = s.nextDouble();
-        double y2 = s.nextDouble();
-        
-        double distance = calculateDistance(x1, y1, x2, y2);
-        System.out.printf("Distance: %.2f\n", distance);
+        BankAccount acc = new BankAccount("12345", 1000.0);
+        acc.deposit(500.0);
+        acc.withdraw(300.0);
+
+        System.out.println("Account Number: " + acc.getAccountNumber());
+        System.out.println("Final Balance: " + acc.getBalance());
     }
 }

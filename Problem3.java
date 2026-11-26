@@ -1,22 +1,50 @@
-public class Problem3 {
-    public static double computeArea(double radius) {
-        return Math.PI * Math.pow(radius, 2);
+import java.util.Scanner;
+
+class ArrayStatistics {
+    private float maxValue;
+    private float minValue;
+
+    public float getMaxValue() {
+        return maxValue;
     }
 
-    public static double computeArea(double length, double width) {
-        return length * width;
+    public float getMinValue() {
+        return minValue;
     }
 
-    public static double computeArea(double base, double height, boolean isTriangle) {
-        if (isTriangle) {
-            return 0.5 * base * height;
+    public void findMaxMin(float[] values) {
+        if (values == null || values.length == 0) {
+            return;
         }
-        return 0.0;
+        maxValue = values[0];
+        minValue = values[0];
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] > maxValue) {
+                maxValue = values[i];
+            }
+            if (values[i] < minValue) {
+                minValue = values[i];
+            }
+        }
     }
+}
 
+public class Problem3 {
     public static void main(String[] args) {
-        System.out.println("Circle Area = " + computeArea(5.0));
-        System.out.println("Rectangle Area = " + computeArea(4.0, 6.0));
-        System.out.println("Triangle Area = " + computeArea(4.0, 6.0, true));
+        Scanner s = new Scanner(System.in);
+        System.out.print("Enter the number of elements: ");
+        int n = s.nextInt();
+
+        float[] arr = new float[n];
+        System.out.print("Enter the array elements: ");
+        for (int i = 0; i < n; i++) {
+            arr[i] = s.nextFloat();
+        }
+
+        ArrayStatistics stats = new ArrayStatistics();
+        stats.findMaxMin(arr);
+
+        System.out.println("Maximum value: " + stats.getMaxValue());
+        System.out.println("Minimum value: " + stats.getMinValue());
     }
 }
