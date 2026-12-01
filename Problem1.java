@@ -1,57 +1,57 @@
-class Student {
-    private String studentID;
-    private String studentName;
-    private double GPA;
+import java.util.Scanner;
 
-    public Student(String studentID, String studentName, double GPA) {
-        this.studentID = studentID;
-        this.studentName = studentName;
-        this.GPA = GPA;
+class Rectangle {
+    private double length;
+    private double width;
+
+    public Rectangle() {
+        this.length = 0.0;
+        this.width = 0.0;
     }
 
-    public Student() {
-        this.studentID = "000";
-        this.studentName = "Unknown";
-        this.GPA = 0.0;
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
     }
 
-    public String getStudentID() {
-        return studentID;
+    public double getLength() {
+        return length;
     }
 
-    public void setStudentID(String studentID) {
-        this.studentID = studentID;
+    public void setLength(double length) {
+        this.length = length;
     }
 
-    public String getStudentName() {
-        return studentName;
+    public double getWidth() {
+        return width;
     }
 
-    public void setStudentName(String studentName) {
-        this.studentName = studentName;
+    public void setWidth(double width) {
+        this.width = width;
     }
 
-    public double getGPA() {
-        return GPA;
+    public double calculateArea() {
+        return length * width;
     }
 
-    public void setGPA(double GPA) {
-        this.GPA = GPA;
-    }
-
-    public boolean isHonorStudent() {
-        return GPA >= 3.5;
+    public boolean isSquare() {
+        return length == width;
     }
 }
 
 public class Problem1 {
     public static void main(String[] args) {
-        Student s1 = new Student("20250854", "Ali", 3.6);
-        Student s2 = new Student();
+        Scanner s = new Scanner(System.in);
+        System.out.print("Enter length: ");
+        double length = s.nextDouble();
+        System.out.print("Enter width: ");
+        double width = s.nextDouble();
 
-        s2.setGPA(3.8);
+        Rectangle rect = new Rectangle(length, width);
 
-        System.out.println("ID: " + s1.getStudentID() + ", Name: " + s1.getStudentName() + ", GPA: " + s1.getGPA() + ", Honor Student: " + s1.isHonorStudent());
-        System.out.println("ID: " + s2.getStudentID() + ", Name: " + s2.getStudentName() + ", GPA: " + s2.getGPA() + ", Honor Student: " + s2.isHonorStudent());
+        System.out.println("Length: " + rect.getLength());
+        System.out.println("Width: " + rect.getWidth());
+        System.out.println("Area: " + rect.calculateArea());
+        System.out.println("Is Square: " + rect.isSquare());
     }
 }

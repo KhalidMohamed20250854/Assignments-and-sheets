@@ -1,45 +1,81 @@
-class BankAccount {
-    private String accountNumber;
-    private double balance;
+import java.util.Scanner;
 
-    public BankAccount() {
-        this.accountNumber = "0000";
-        this.balance = 0.0;
+class Employee {
+    private String employeeName;
+    private int employeeID;
+    private double salary;
+
+    public Employee() {
+        this.employeeName = "";
+        this.employeeID = 0;
+        this.salary = 0.0;
     }
 
-    public BankAccount(String accountNumber, double balance) {
-        this.accountNumber = accountNumber;
-        this.balance = balance;
+    public Employee(String employeeName, int employeeID, double salary) {
+        this.employeeName = employeeName;
+        this.employeeID = employeeID;
+        this.salary = salary;
     }
 
-    public void deposit(double amount) {
-        if (amount > 0) {
-            balance += amount;
-        }
+    public String getEmployeeName() {
+        return employeeName;
     }
 
-    public void withdraw(double amount) {
-        if (amount > 0 && amount <= balance) {
-            balance -= amount;
-        }
+    public void setEmployeeName(String employeeName) {
+        this.employeeName = employeeName;
     }
 
-    public double getBalance() {
-        return balance;
+    public int getEmployeeID() {
+        return employeeID;
     }
 
-    public String getAccountNumber() {
-        return accountNumber;
+    public void setEmployeeID(int employeeID) {
+        this.employeeID = employeeID;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    public void setSalary(double salary) {
+        this.salary = salary;
+    }
+
+    public void increaseSalary(double percentage) {
+        salary += salary * (percentage / 100.0);
+    }
+
+    public boolean isHighSalary() {
+        return salary > 10000;
     }
 }
 
 public class Problem2 {
     public static void main(String[] args) {
-        BankAccount acc = new BankAccount("12345", 1000.0);
-        acc.deposit(500.0);
-        acc.withdraw(300.0);
+        Scanner s = new Scanner(System.in);
+        System.out.print("Enter number of employees: ");
+        int n = s.nextInt();
 
-        System.out.println("Account Number: " + acc.getAccountNumber());
-        System.out.println("Final Balance: " + acc.getBalance());
+        Employee[] employees = new Employee[n];
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter name, ID, and salary: ");
+            String name = s.next();
+            int id = s.nextInt();
+            double salary = s.nextDouble();
+            employees[i] = new Employee(name, id, salary);
+        }
+
+        if (n > 0) {
+            System.out.print("Enter percentage to increase salary of employee 1: ");
+            double pct = s.nextDouble();
+            employees[0].increaseSalary(pct);
+        }
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Name: " + employees[i].getEmployeeName() +
+                    ", ID: " + employees[i].getEmployeeID() +
+                    ", Salary: " + employees[i].getSalary() +
+                    ", High Salary (>10000): " + employees[i].isHighSalary());
+        }
     }
 }
